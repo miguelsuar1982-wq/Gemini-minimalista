@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analizador de Salud y Bienestar | E.P. N° 711</title>
+    
+    <!-- 1. Tailwind CSS para estilos modernos y responsivos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 2. Chart.js para gráficos dinámicos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- 3. Lucide Icons para íconos nítidos -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <!-- Configuración de Tailwind y estilos personalizados -->
+    <style>
+        /* Usando la fuente Inter que carga Tailwind por defecto */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Pequeña animación para las tarjetas al cargar */
+        .card-enter {
+            animation: card-enter 0.5s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        @keyframes card-enter {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Estilos para los íconos de Lucide */
+        .lucide {
+            width: 1.25rem;
+            height: 1.25rem;
+            stroke-width: 2;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- ===== ENCABEZADO ===== -->
+    <header class="bg-gradient-to-r from-cyan-500 to-blue-600 text-white p-6 shadow-md">
+        <div class="container mx-auto max-w-6xl">
+            <h1 class="text-3xl font-bold">Analizador de Salud y Bienestar</h1>
+            <p class="text-lg opacity-90">Proyecto Muestra Anual | Escuela Provincial N° 711 "Federico Brandsen"</p>
+        </div>
+    </header>
+
+    <!-- ===== CONTENIDO PRINCIPAL ===== -->
+    <main class="container mx-auto max-w-6xl p-4 md:p-8">
+
+        <!-- ===== SECCIÓN DE INGRESO DE DATOS (Formulario) ===== -->
+        <section id="input-section" class="card-enter">
+            <div class="bg-white p-6 md:p-8 rounded-2xl shadow-xl">
+                <h2 class="text-2xl font-bold text-gray-900 mb-2">Ingresa tus datos</h2>
+                <p class="text-gray-600 mb-6">Completa el formulario para generar tu análisis de bienestar personalizado.</p>
+                
+                <form id="health-form" class="space-y-6">
+                    
+                    <!-- Fila 1: Datos Personales -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                        <div>
+                            <label for="age" class="block text-sm font-medium text-gray-700 mb-1">Edad</label>
+                            <input type="number" id="age" name="age" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500" placeholder="Ej: 17" required>
+                        </div>
+                        <div>
+                            <label for="gender" class="block text-sm font-medium text-gray-700 mb-1">Género</label>
+                            <select id="gender" name="gender" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500" required>
+                                <option value="male">Masculino</option>
+                                <option value="female">Femenino</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="weight" class="block text-sm font-medium text-gray-700 mb-1">Peso (kg)</label>
+                            <input type="number" step="0.1" id="weight" name="weight" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500" placeholder="Ej: 65.5" required>
+                        </div>
+                        <div>
+                            <label for="height" class="block text-sm font-medium text-gray-700 mb-1">Estatura (cm)</label>
+                            <input type="number" id="height" name="height" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500" placeholder="Ej: 170" required>
+                        </div>
+                    </div>
+
+                    <!-- Fila 2: Nivel de Actividad -->
+                    <div>
+                        <label for="activity-level" class="block text-sm font-medium text-gray-700 mb-1">Nivel de Actividad Física</label>
+                        <select id="activity-level" name="activity-level" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500" required>
+                            <option value="1.2">Sedentario (poco o nada de ejercicio)</option>
+                            <option value="1.375">Ligero (ejercicio 1-3 días/semana)</option>
+                            <option value="1.55">Moderado (ejercicio 3-5 días/semana)</option>
+                            <option value="1.725">Activo (ejercicio 6-7 días/semana)</option>
+                            <option value="1.9">Muy Activo (ejercicio intenso 2 veces/día)</option>
+                        </select>
+                    </div>
+
+                    <!-- Fila 3: Hábitos Diarios -->
+                    <h3 class="text-xl font-semibold text-gray-800 pt-4 border-t">Hábitos Diarios y Semanales</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div>
+                            <label for="hydration" class="block text-sm font-medium text-gray-700 mb-1">Hidratación (Litros/día)</label>
+                            <input type="number" step="0.5" id="hydration" name="hydration" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500" placeholder="Ej: 2.5" required>
+                        </div>
+                        <div>
+                            <label for="sleep" class="block text-sm font-medium text-gray-700 mb-1">Horas de Sueño (noche)</label>
+                            <input type="number" step="0.5" id="sleep" name="sleep" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500" placeholder="Ej: 8" required>
+                        </div>
+                        <div>
+                            <label for="screen-time" class="block text-sm font-medium text-gray-700 mb-1">Horas de Pantalla (ocio/día)</label>
+                            <input type="number" step="0.5" id="screen-time" name="screen-time" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500" placeholder="Ej: 4" required>
+                        </div>
+                    </div>
+
+                    <!-- Fila 4: Hábitos Semanales -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div>
+                            <label for="exercise" class="block text-sm font-medium text-gray-700 mb-1">Minutos de Ejercicio (semana)</label>
+                            <input type="number" id="exercise" name="exercise" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500" placeholder="Ej: 150" required>
+                        </div>
+                         <div>
+                            <label for="healthy-meals" class="block text-sm font-medium text-gray-700 mb-1">Comidas Saludables (semana)</label>
+                            <input type="number" id="healthy-meals" name="healthy-meals" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500" placeholder="Ej: 15 (de 21)" required>
+                        </div>
+                        <div>
+                            <label for="junk-food" class="block text-sm font-medium text-gray-700 mb-1">Comida Chatarra/Gaseosas (veces/semana)</label>
+                            <input type="number" id="junk-food" name="junk-food" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500" placeholder="Ej: 5" required>
+                        </div>
+                    </div>
+                    
+                    <!-- Botón de Envío -->
+                    <button type="submit" class="w-full bg-green-500 text-white p-4 rounded-lg font-bold text-lg hover:bg-green-600 transition duration-300 transform hover:scale-105 shadow-lg">
+                        <span class="flex items-center justify-center">
+                            <i data-lucide="bar-chart-3" class="mr-2"></i>
+                            Generar Mi Análisis de Bienestar
+                        </span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ===== SECCIÓN DE RESULTADOS (Oculta por defecto) ===== -->
+        <section id="results-section" class="hidden space-y-8">
+
+            <!-- Botón para volver a editar -->
+            <button id="reset-button" class="mt-6 bg-gray-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-gray-700 transition duration-300">
+                <span class="flex items-center">
+                    <i data-lucide="arrow-left" class="mr-2 h-4 w-4"></i>
+                    Editar Datos
+                </span>
+            </button>
+            
+            <!-- Resumen de Métricas Clave -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- IMC -->
+                <div class="card-enter bg-white p-6 rounded-2xl shadow-xl" style="animation-delay: 100ms;">
+                    <h3 class="text-lg font-semibold text-gray-500">Índice de Masa Corporal (IMC)</h3>
+                    <p id="bmi-value" class="text-5xl font-bold my-2"></p>
+                    <p id="bmi-category" class="text-xl font-semibold"></p>
+                </div>
+                <!-- TMB -->
+                <div class="card-enter bg-white p-6 rounded-2xl shadow-xl" style="animation-delay: 200ms;">
+                    <h3 class="text-lg font-semibold text-gray-500">Tasa Metabólica Basal (TMB)</h3>
+                    <p id="bmr-value" class="text-5xl font-bold my-2"></p>
+                    <p class="text-gray-600">Calorías que tu cuerpo necesita en reposo.</p>
+                </div>
+                <!-- Gasto Calórico Total -->
+                <div class="card-enter bg-white p-6 rounded-2xl shadow-xl" style="animation-delay: 300ms;">
+                    <h3 class="text-lg font-semibold text-gray-500">Gasto Calórico Diario (TDEE)</h3>
+                    <p id="tdee-value" class="text-5xl font-bold my-2"></p>
+                    <p class="text-gray-600">Calorías estimadas según tu actividad.</p>
+                </div>
+            </div>
+
+            <!-- Gráficos Dinámicos -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Gráfico de Radar de Hábitos -->
+                <div class="card-enter bg-white p-6 rounded-2xl shadow-xl" style="animation-delay: 400ms;">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Radar de Hábitos de Bienestar</h3>
+                    <p class="text-gray-600 mb-4">Visualiza el equilibrio de tus hábitos. Un puntaje más alto (cerca del borde) es mejor. Los hábitos negativos están invertidos.</p>
+                    <div class="w-full h-80 md:h-96">
+                        <canvas id="habitRadarChart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Gráfico de Barras: Actividad vs. Ocio -->
+                <div class="card-enter bg-white p-6 rounded-2xl shadow-xl" style="animation-delay: 500ms;">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Balance de Actividad Semanal</h3>
+                    <p class="text-gray-600 mb-4">Compara tus minutos de ejercicio real con el tiempo de pantalla en modo ocio. (Recomendado: 150 min de ejercicio).</p>
+                    <div class="w-full h-80 md:h-96">
+                        <canvas id="activityBarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Análisis Personalizado y Sugerencias -->
+            <div class="card-enter bg-white p-6 md:p-8 rounded-2xl shadow-xl" style="animation-delay: 600ms;">
+                <h3 class="text-2xl font-bold text-gray-900 mb-4 flex items-center">
+                    <i data-lucide="clipboard-check" class="mr-3 text-cyan-600"></i>
+                    Análisis y Sugerencias Personalizadas
+                </h3>
+                <div id="personalized-analysis" class="prose prose-lg max-w-none text-gray-700">
+                    <!-- El contenido se genera con JavaScript -->
+                </div>
+            </div>
+
+            <!-- Riesgos de Salud y Enfermedades -->
+            <div class="card-enter bg-red-50 border border-red-200 p-6 md:p-8 rounded-2xl shadow-xl" style="animation-delay: 700ms;">
+                <h3 class="text-2xl font-bold text-red-800 mb-4 flex items-center">
+                    <i data-lucide="alert-triangle" class="mr-3 text-red-600"></i>
+                    Cómo los Malos Hábitos Afectan tu Salud
+                </h3>
+                <p class="text-red-700 text-lg mb-6">Tus hábitos actuales pueden estar aumentando el riesgo de desarrollar ciertas condiciones. Aquí te explicamos por qué.</p>
+                <div id="disease-info" class="space-y-6">
+                    <!-- El contenido se genera con JavaScript -->
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- ===== PIE DE PÁGINA ===== -->
+    <footer class="text-center p-8 mt-12 border-t border-gray-200">
+        <p class="text-gray-600">Proyecto para la Muestra Anual | Escuela Provincial N° 711 "Federico Brandsen"</p>
+        <p class="text-gray-500 text-sm">Comodoro Rivadavia, Chubut</p>
+    </footer>
+
+    <!-- ===== SCRIPT PRINCIPAL DE LÓGICA ===== -->
+    <script>
+        // Instancia global de los gráficos para poder destruirlos
+        let myRadarChart = null;
+        let myBarChart = null;
+
+        // Función para inicializar los íconos de Lucide
+        lucide.createIcons();
+
+        // --- Obtener elementos del DOM ---
+        const healthForm = document.getElementById('health-form');
+        const inputSection = document.getElementById('input-section');
+        const resultsSection = document.getElementById('results-section');
+        const resetButton = document.getElementById('reset-button');
+        
+        // --- Event Listeners ---
+        healthForm.addEventListener('submit', function(e) {
+            e.preventDefault(); // Evitar que el formulario se envíe
+            
+            // 1. Recolectar datos
+            const formData = new FormData(healthForm);
+            const data = {
+                age: parseInt(formData.get('age')),
+                gender: formData.get('gender'),
+                weight: parseFloat(formData.get('weight')),
+                height: parseFloat(formData.get('height')),
+                activityFactor: parseFloat(formData.get('activity-level')),
+                hydration: parseFloat(formData.get('hydration')),
+                sleep: parseFloat(formData.get('sleep')),
+                screenTime: parseFloat(formData.get('screen-time')),
+                exercise: parseInt(formData.get('exercise')),
+                healthyMeals: parseInt(formData.get('healthy-meals')),
+                junkFood: parseInt(formData.get('junk-food')),
+            };
+
+            // 2. Realizar cálculos
+            const results = calculateMetrics(data);
+
+            // 3. Mostrar resultados
+            displayResults(data, results);
+            
+            // 4. Mostrar gráficos
+            createCharts(data);
+
+            // 5. Generar análisis y riesgos
+            generatePersonalizedAnalysis(data, results);
+            generateDiseaseInfo(data, results);
+
+            // 6. Ocultar formulario y mostrar resultados
+            inputSection.classList.add('hidden');
+            resultsSection.classList.remove('hidden');
+
+            // 7. Reinicializar íconos (para los que se acaban de añadir)
+            lucide.createIcons();
+
+            // 8. Scroll al inicio de los resultados
+            resultsSection.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        resetButton.addEventListener('click', function() {
+            // Ocultar resultados y mostrar formulario
+            resultsSection.classList.add('hidden');
+            inputSection.classList.remove('hidden');
+
+            // Destruir gráficos para que se puedan volver a crear
+            if (myRadarChart) myRadarChart.destroy();
+            if (myBarChart) myBarChart.destroy();
+
+            // Scroll al inicio del formulario
+            inputSection.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // --- Funciones de Cálculo ---
+        function calculateMetrics(data) {
+            const heightInMeters = data.height / 100;
+            
+            // 1. Cálculo de IMC
+            const bmi = data.weight / (heightInMeters * heightInMeters);
+            
+            // 2. Cálculo de TMB (Tasa Metabólica Basal) - Fórmula Harris-Benedict
+            let bmr;
+            if (data.gender === 'male') {
+                bmr = 88.362 + (13.397 * data.weight) + (4.799 * data.height) - (5.677 * data.age);
+            } else { // female
+                bmr = 447.593 + (9.247 * data.weight) + (3.098 * data.height) - (4.330 * data.age);
+            }
+
+            // 3. Cálculo de TDEE (Gasto Energético Diario Total)
+            const tdee = bmr * data.activityFactor;
+
+            return {
+                bmi: bmi.toFixed(1),
+                bmr: bmr.toFixed(0),
+                tdee: tdee.toFixed(0)
+            };
+        }
+
+        // --- Funciones de Visualización ---
+        function displayResults(data, results) {
+            // Mostrar IMC
+            document.getElementById('bmi-value').textContent = results.bmi;
+            const { category, color } = getBmiCategory(results.bmi);
+            const bmiCategoryEl = document.getElementById('bmi-category');
+            bmiCategoryEl.textContent = category;
+            bmiCategoryEl.className = `text-xl font-semibold ${color}`; // Aplicar color dinámico
+
+            // Mostrar TMB y TDEE
+            document.getElementById('bmr-value').textContent = results.bmr;
+            document.getElementById('tdee-value').textContent = results.tdee;
+        }
+        
+        function getBmiCategory(bmi) {
+            if (bmi < 18.5) return { category: 'Bajo Peso', color: 'text-blue-500' };
+            if (bmi >= 18.5 && bmi < 24.9) return { category: 'Peso Saludable', color: 'text-green-500' };
+            if (bmi >= 25 && bmi < 29.9) return { category: 'Sobrepeso', color: 'text-yellow-500' };
+            if (bmi >= 30) return { category: 'Obesidad', color: 'text-red-500' };
+            return { category: 'N/A', color: 'text-gray-500' };
+        }
+
+        // --- Funciones de Gráficos ---
+        function createCharts(data) {
+            // Normalizar datos para el gráfico de radar (0-100)
+            // Metas: 8h sueño, 150min ejercicio, 2L agua, 0 comida chatarra, <2h pantalla, 18 comidas saludables
+            const sleepScore = Math.min(100, (data.sleep / 8) * 100);
+            const exerciseScore = Math.min(100, (data.exercise / 150) * 100);
+            const hydrationScore = Math.min(100, (data.hydration / 2.5) * 100);
+            const healthyFoodScore = Math.min(100, (data.healthyMeals / 21) * 100);
+            // Invertidos (menos es mejor)
+            const junkFoodScore = Math.max(0, 100 - (data.junkFood * 20)); // 5 o más es 0%
+            const screenTimeScore = Math.max(0, 100 - ((data.screenTime / 2) * 50)); // 4h es 0%
+
+            // 1. Gráfico de Radar
+            const radarCtx = document.getElementById('habitRadarChart').getContext('2d');
+            myRadarChart = new Chart(radarCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['Sueño', 'Ejercicio', 'Hidratación', 'Comida Saludable', '(-) Comida Chatarra', '(-) Tiempo Pantalla'],
+                    datasets: [{
+                        label: 'Tu Balance de Hábitos (de 100)',
+                        data: [sleepScore, exerciseScore, hydrationScore, healthyFoodScore, junkFoodScore, screenTimeScore],
+                        backgroundColor: 'rgba(56, 189, 248, 0.2)', // Azul claro
+                        borderColor: 'rgba(14, 165, 233, 1)', // Azul oscuro
+                        borderWidth: 2,
+                        pointBackgroundColor: 'rgba(14, 165, 233, 1)',
+                        pointBorderColor: '#fff',
+                        pointHoverRadius: 7,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            min: 0,
+                            max: 100,
+                            ticks: {
+                                stepSize: 20,
+                                backdropColor: 'rgba(255, 255, 255, 0.75)'
+                            },
+                            pointLabels: {
+                                font: {
+                                    size: 14,
+                                    weight: 'bold'
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        }
+                    }
+                }
+            });
+
+            // 2. Gráfico de Barras
+            const barCtx = document.getElementById('activityBarChart').getContext('2d');
+            const screenTimeWeekly = data.screenTime * 7;
+            myBarChart = new Chart(barCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Actividad Física', 'Tiempo de Pantalla (Ocio)'],
+                    datasets: [
+                        {
+                            label: 'Minutos por Semana',
+                            data: [data.exercise, screenTimeWeekly],
+                            backgroundColor: ['rgba(22, 163, 74, 0.7)', 'rgba(239, 68, 68, 0.7)'], // Verde y Rojo
+                            borderColor: ['rgba(21, 128, 61, 1)', 'rgba(220, 38, 38, 1)'],
+                            borderWidth: 2
+                        },
+                        {
+                            label: 'Recomendado',
+                            data: [150, null], // Solo se aplica a ejercicio
+                            backgroundColor: ['rgba(167, 243, 208, 0.5)'],
+                            borderColor: ['rgba(5, 150, 105, 1)'],
+                            borderWidth: 2,
+                            borderDash: [5, 5]
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Minutos por Semana'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        }
+                    }
+                }
+            });
+        }
+        
+        // --- Funciones de Análisis y Contenido ---
+        function generatePersonalizedAnalysis(data, results) {
+            const analysisEl = document.getElementById('personalized-analysis');
+            let html = '<ul class="space-y-4 list-disc list-inside">';
+
+            const { category } = getBmiCategory(results.bmi);
+            
+            // Análisis de IMC
+            if (category === 'Sobrepeso' || category === 'Obesidad') {
+                html += `<li class="text-yellow-700">Tu <strong>IMC de ${results.bmi}</strong> se encuentra en la categoría de <strong>${category}</strong>. Esto indica un exceso de peso corporal, lo cual es un factor de riesgo para la salud. Ajustar tus hábitos de alimentación y ejercicio es fundamental.</li>`;
+            } else if (category === 'Bajo Peso') {
+                html += `<li class="text-blue-700">Tu <strong>IMC de ${results.bmi}</strong> se encuentra en la categoría de <strong>${category}</strong>. Es importante asegurar una ingesta calórica y de nutrientes adecuada.</li>`;
+            } else {
+                html += `<li class="text-green-700">¡Excelente! Tu <strong>IMC de ${results.bmi}</strong> está en la categoría de <strong>Peso Saludable</strong>. Sigue con tus buenos hábitos.</li>`;
+            }
+
+            // Análisis de Sueño
+            if (data.sleep < 7) {
+                html += `<li class="text-yellow-700">Estás durmiendo <strong>${data.sleep} horas</strong> por noche. Los adolescentes necesitan entre 8 y 10 horas. Dormir poco afecta tu concentración, estado de ánimo y aumenta el deseo de comer alimentos poco saludables. <strong>Sugerencia:</strong> Intenta establecer una rutina, apaga las pantallas 1 hora antes de dormir y crea un ambiente oscuro y tranquilo.</li>`;
+            } else {
+                html += `<li class="text-green-700">¡Muy bien! Dormir <strong>${data.sleep} horas</strong> es excelente para tu recuperación física y mental.</li>`;
+            }
+
+            // Análisis de Ejercicio vs. Pantalla
+            if (data.exercise < 150) {
+                html += `<li class="text-yellow-700">Registraste <strong>${data.exercise} minutos</strong> de ejercicio semanal. La OMS recomienda al menos <strong>150 minutos</strong> de actividad moderada. Tu tiempo en pantallas (<strong>${data.screenTime}h/día</strong>) es significativamente alto en comparación. <strong>Sugerencia:</strong> Intenta cambiar 30 minutos de pantalla por una caminata, un deporte o baile.</li>`;
+            } else {
+                html += `<li class="text-green-700">¡Felicidades por tus <strong>${data.exercise} minutos</strong> de ejercicio semanales! Superas la recomendación mínima y esto tiene un impacto muy positivo en tu salud.</li>`;
+            }
+            
+            // Análisis de Comida Chatarra
+            if (data.junkFood > 3) {
+                html += `<li class="text-yellow-700">Consumir comida chatarra o gaseosas <strong>${data.junkFood} veces</strong> por semana es frecuente. Estos alimentos suelen ser altos en azúcares, grasas no saludables y sodio, lo que contribuye al aumento de peso y fatiga. <strong>Sugerencia:</strong> Intenta reducirlo a 1-2 veces por semana y reemplaza las gaseosas por agua o jugos naturales.</li>`;
+            }
+
+            // Análisis de Hidratación
+            if (data.hydration < 2) {
+                html += `<li class="text-yellow-700">Beber <strong>${data.hydration} litros</strong> de agua al día puede ser insuficiente. La deshidratación leve puede causar dolores de cabeza y falta de energía. <strong>Sugerencia:</strong> Lleva siempre contigo una botella de agua y bebe incluso antes de tener sed.</li>`;
+            }
+
+            html += '</ul>';
+            analysisEl.innerHTML = html;
+        }
+
+        function generateDiseaseInfo(data, results) {
+            const diseaseEl = document.getElementById('disease-info');
+            let html = '';
+            let risksFound = false;
+
+            const { category } = getBmiCategory(results.bmi);
+
+            // Riesgo: Diabetes Tipo 2
+            if ((category === 'Sobrepeso' || category === 'Obesidad') && data.junkFood > 3 && data.exercise < 150) {
+                risksFound = true;
+                html += `
+                    <div class="p-4 bg-white rounded-lg border border-red-200">
+                        <h4 class="text-xl font-bold text-red-700">Riesgo de Diabetes Tipo 2</h4>
+                        <p class="text-gray-700 mt-2">La combinación de un <strong>IMC elevado</strong> (${category}), un <strong>alto consumo de azúcares</strong> (comida chatarra/gaseosas ${data.junkFood} veces/semana) y <strong>baja actividad física</strong> (${data.exercise} min/semana) sobrecarga al páncreas. El cuerpo puede volverse resistente a la insulina, la hormona que regula el azúcar en sangre. Esto puede llevar a la Diabetes Tipo 2, una enfermedad crónica que afecta cómo tu cuerpo procesa la energía.</p>
+                        <strong class="text-gray-900 block mt-2">Sugerencia:</strong> Reducir drásticamente el consumo de gaseosas y alimentos ultraprocesados, y aumentar la actividad física diaria (como caminar 30 minutos) son los cambios más efectivos para prevenirla.
+                    </div>`;
+            }
+            
+            // Riesgo: Hipertensión y Problemas Cardiovasculares
+            if ((category === 'Sobrepeso' || category === 'Obesidad') && data.junkFood > 2 && data.sleep < 7) {
+                risksFound = true;
+                html += `
+                    <div class="p-4 bg-white rounded-lg border border-red-200">
+                        <h4 class="text-xl font-bold text-red-700">Riesgo de Hipertensión Arterial</h4>
+                        <p class="text-gray-700 mt-2">El <strong>${category}</strong> obliga al corazón a trabajar más para bombear sangre. Si a esto se suma un alto consumo de <strong>comida chatarra</strong> (alta en sodio) y <strong>pocas horas de sueño</strong> (el cuerpo no repara adecuadamente los vasos sanguíneos), la presión arterial puede aumentar de forma crónica. La hipertensión es un "asesino silencioso" que daña las arterias y aumenta el riesgo de ataques cardíacos y ACV a largo plazo.</p>
+                        <strong class="text-gray-900 block mt-2">Sugerencia:</strong> Controlar el consumo de sal (presente en snacks y procesados), mejorar la calidad del sueño y realizar ejercicio aeróbico (correr, nadar, bici) ayuda a mantener la presión arterial en niveles saludables.
+                    </div>`;
+            }
+
+            // Riesgo: Salud Mental y Sedentarismo
+            if (data.screenTime > 4 && data.exercise < 100 && data.sleep < 7) {
+                risksFound = true;
+                html += `
+                    <div class="p-4 bg-white rounded-lg border border-red-200">
+                        <h4 class="text-xl font-bold text-red-700">Impacto en la Salud Mental y Energética</h4>
+                        <p class="text-gray-700 mt-2">Pasar más de <strong>${data.screenTime} horas en pantallas</strong>, combinado con <strong>poco ejercicio</strong> y <strong>mal descanso</strong> (${data.sleep} horas), crea un ciclo de fatiga crónica. La luz azul de las pantallas interfiere con la hormona del sueño (melatonina), dificultando el descanso. La falta de ejercicio reduce la producción de endorfinas (hormonas de la felicidad). Esto puede llevar a sentir más ansiedad, desgano, problemas de concentración y un estado de ánimo bajo.</p>
+                        <strong class="text-gray-900 block mt-2">Sugerencia:</strong> Implementar la regla "20-20-20" (cada 20 min de pantalla, mirar 20 seg a 20 pies/6 metros de distancia) y establecer "zonas libres de pantallas" (como el dormitorio) puede mejorar drásticamente tu sueño y energía.
+                    </div>`;
+            }
+
+            if (!risksFound) {
+                html = `
+                    <div class="p-4 bg-green-50 border border-green-200 rounded-lg">
+                        <h4 class="text-xl font-bold text-green-700">¡Buen Camino!</h4>
+                        <p class="text-gray-700 mt-2">Según los datos ingresados, no pareces tener una combinación de hábitos que indique un riesgo elevado e inmediato para las condiciones más comunes. ¡Sigue así! Mantener el equilibrio es la clave.</p>
+                    </div>`;
+            }
+
+            diseaseEl.innerHTML = html;
+        }
+
+    </script>
+</body>
+</html>
